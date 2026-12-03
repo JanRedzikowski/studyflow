@@ -21,6 +21,10 @@ class StudyTaskService {
         return tasks.toList()
     }
 
+    fun getTask(id: Int): StudyTask? {
+        return tasks.find { it.id == id }
+    }
+
     fun updateTask(id: Int, title: String): Boolean {
         require(title.isNotBlank()) {
             "Task title cannot be empty"

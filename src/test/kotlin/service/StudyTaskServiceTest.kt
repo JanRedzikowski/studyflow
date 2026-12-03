@@ -48,7 +48,7 @@ class StudyTaskServiceTest {
     fun `deleting an unknown task returns false`() {
         val service = StudyTaskService()
 
-        assertFalse(service.deleteTask(999))
+        assertFalse(service.deleteTask(10))
     }
 
     @Test
@@ -58,5 +58,21 @@ class StudyTaskServiceTest {
         assertThrows(IllegalArgumentException::class.java) {
             service.addTask(" ")
         }
+    }
+
+    @Test
+    fun `getting a task by id returns the correct task`() {
+        val service = StudyTaskService()
+        val task = service.addTask("Revise Maths")
+
+        assertEquals(task, service.getTask(task.id))
+    }
+
+    @Test
+    fun `getting a task with an invalid id returns null`() {
+        val service = StudyTaskService()
+        val task = service.addTask("Revise Maths")
+
+        assertNull(service.getTask(10))
     }
 }

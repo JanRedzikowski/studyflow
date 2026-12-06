@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "ie.setu"
-version = "0.1.0"
+version = "0.2.0"
 
 repositories {
     mavenCentral()
@@ -28,4 +28,19 @@ application {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+// Additional Gradle tasks for project documentation and verification.
+tasks.register("projectInfo") {
+    group = "studyflow"
+    description = "Prints information about the StudyFlow project"
+    doLast {
+        println("StudyFlow v${project.version} — Kotlin Swing study organiser")
+    }
+}
+
+tasks.register("verifyStudyFlow") {
+    group = "verification"
+    description = "Builds StudyFlow and runs all unit tests"
+    dependsOn("build")
 }

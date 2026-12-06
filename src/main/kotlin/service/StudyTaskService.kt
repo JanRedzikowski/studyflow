@@ -45,6 +45,13 @@ class StudyTaskService {
         return true
     }
 
+    // Allows tasks to be marked completed or changed back to pending.
+    fun setCompleted(id: Int, completed: Boolean): Boolean {
+        val task = getTask(id) ?: return false
+        task.isCompleted = completed
+        return true
+    }
+
     fun deleteTask(id: Int): Boolean {
         return tasks.removeIf { it.id == id }
     }

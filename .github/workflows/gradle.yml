@@ -28,3 +28,28 @@ jobs:
 
       - name: Build and run tests
         run: bash ./gradlew clean build --console=plain
+      - name: Generate coverage report
+        run: bash ./gradlew jacocoTestReport --console=plain
+
+      - name: Print individual source file coverage
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("build/reports/jacoco/test/jacocoTestReport.xml").getroot()
+          for pkg in root.findall("package"):
+              for source in pkg.findall("sourcefile"):
+                  for metric in source.findall("counter"):
+                      if metric.attrib.get("type") == "LINE":
+                          covered = int(metric.attrib["covered"])
+                          missed = int(metric.attrib["missed"])
+                          total = covered + missed
+                          percentage = 100.0 * covered / total if total else 0
+                          print(f"COVERAGE_FILE {pkg.attrib['name']}/{source.attrib['name']} {covered}/{total} {percentage:.2f}%", flush=True)
+          PY
+
+      - name: Upload coverage HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: studyflow-coverage
+          path: build/reports/jacoco/test/html

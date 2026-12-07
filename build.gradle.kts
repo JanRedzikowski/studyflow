@@ -2,6 +2,7 @@
 plugins {
     kotlin("jvm") version "2.3.21"
     application
+    jacoco
 }
 
 group = "ie.setu"
@@ -43,4 +44,16 @@ tasks.register("verifyStudyFlow") {
     group = "verification"
     description = "Builds StudyFlow and runs all unit tests"
     dependsOn("build")
+}
+
+jacoco {
+    toolVersion = "0.8.14"
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
 }
